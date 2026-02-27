@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeiDu.com — Social Commerce · Regret Nothing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0d0d0d;
+  --charcoal: #171717;
+  --dark: #1e1e1e;
+  --dark2: #252525;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.12);
+  --white: #ffffff;
+  --off: #f5f0eb;
+  --text: #e8e2da;
+  --muted: #8a8078;
+  --subtle: #5a5450;
+  --orange: #ff6b1a;
+  --orange-glow: rgba(255,107,26,0.15);
+  --orange2: #ff8c42;
+  --orange-dim: rgba(255,107,26,0.08);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.1);
+  --gold: #f59e0b;
+  --gold-dim: rgba(245,158,11,0.1);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ── UTILS ── */
+.container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 700; font-family: var(--font-mono);
+  padding: 3px 8px; border-radius: var(--r-pill); letter-spacing: 0.04em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.tag-orange { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(255,107,26,0.2); }
+.tag-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.tag-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+.tag-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(245,158,11,0.2); }
+.tag-blue { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+.tag-white { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border2); }
+.tag-flash { background: var(--orange); color: white; animation: pulse-tag 1.4s infinite; }
+@keyframes pulse-tag { 0%,100%{opacity:1} 50%{opacity:.75} }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-weight: 600; font-size: 13px;
+  padding: 8px 18px; border-radius: var(--r-pill); border: 1.5px solid transparent;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.01em; white-space: nowrap;
+}
+.btn-orange { background: var(--orange); color: white; border-color: var(--orange); }
+.btn-orange:hover { background: var(--orange2); box-shadow: 0 0 20px var(--orange-glow); transform: translateY(-1px); }
+.btn-outline { background: transparent; border-color: var(--border2); color: var(--text); }
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+.btn-ghost { background: var(--dark); border-color: var(--border); color: var(--muted); }
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.btn-green { background: var(--green); color: var(--black); border-color: var(--green); }
+.btn-green:hover { filter: brightness(1.1); }
+
+.divider { height: 1px; background: var(--border); margin: 0; }
+
+/* ── HEADER ── */
+.header {
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200;
+}
+.header-top {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 0; flex-wrap: nowrap;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer;
+}
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--orange); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 20px; font-weight: 900;
+  color: white; letter-spacing: -1px; line-height: 1;
+}
+.logo-name {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  color: var(--white); letter-spacing: -0.5px;
+}
+.logo-name span { color: var(--orange); }
+
+.search-bar {
+  flex: 1; max-width: 580px;
+  display: flex; align-items: center; gap: 0;
+  background: var(--dark2); border: 1.5px solid var(--border);
+  border-radius: var(--r-pill); overflow: hidden;
+  transition: border-color 0.2s;
+}
+.search-bar:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-dim); }
+.search-cat {
+  background: transparent; border: none; border-right: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-family: var(--font-body);
+  padding: 0 14px; height: 42px; cursor: pointer; outline: none; min-width: 80px;
+}
+.search-cat option { background: var(--dark2); }
+.search-bar input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 14px; font-family: var(--font-body);
+  padding: 0 16px; height: 42px;
+}
+.search-bar input::placeholder { color: var(--subtle); }
+.search-btn {
+  background: var(--orange); border: none; color: white;
+  padding: 0 18px; height: 42px; cursor: pointer;
+  font-size: 16px; transition: background 0.2s;
+}
+.search-btn:hover { background: var(--orange2); }
+
+.header-actions {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.icon-btn {
+  position: relative; width: 40px; height: 40px; border-radius: var(--r-sm);
+  background: transparent; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 17px; color: var(--muted);
+  transition: all 0.2s;
+}
+.icon-btn:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+.icon-btn .badge-dot {
+  position: absolute; top: 5px; right: 5px; width: 8px; height: 8px;
+  background: var(--orange); border-radius: 50%; border: 1.5px solid var(--black);
+}
+.icon-btn .badge-num {
+  position: absolute; top: -5px; right: -6px;
+  background: var(--orange); color: white; font-size: 9px; font-weight: 700;
+  min-width: 16px; height: 16px; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center; padding: 0 3px;
+}
+
+.region-btn {
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+  background: var(--dark2); border: 1px solid var(--border); border-radius: var(--r-pill);
+  padding: 6px 12px; font-size: 12px; color: var(--muted); transition: all 0.2s;
+}
+.region-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+/* NAV BAR */
+.header-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 0; border-top: 1px solid var(--border);
+  gap: 12px; flex-wrap: nowrap;
+}
+.nav-left { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.nav-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  position: relative;
+}
+.nav-item:hover { background: var(--orange-dim); color: var(--orange); }
+.nav-item.active { background: var(--orange); color: white; }
+
+/* MEGA MENU */
+.nav-mega { position: relative; }
+.mega-panel {
+  display: none; position: absolute; top: calc(100% + 12px); left: 0;
+  width: 740px; background: var(--charcoal);
+  border: 1px solid var(--border2); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg); padding: 24px;
+  grid-template-columns: repeat(4, 1fr); gap: 24px; z-index: 500;
+}
+.nav-mega:hover .mega-panel { display: grid; }
+.mega-col h5 {
+  font-size: 10px; font-family: var(--font-mono); text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--orange); margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.mega-col ul li {
+  padding: 5px 0; font-size: 12px; color: var(--muted);
+  cursor: pointer; display: flex; align-items: center; gap: 8px;
+  transition: color 0.15s;
+}
+.mega-col ul li:hover { color: var(--orange); }
+.mega-col ul li::before { content: '–'; color: var(--subtle); font-size: 10px; }
+
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.live-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--r-pill); padding: 5px 12px;
+  font-size: 11px; font-weight: 700; color: var(--red); cursor: pointer;
+}
+.live-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; animation: pulse-dot 1.2s infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.4)} }
+
+/* ── HERO ── */
+.hero {
+  padding: 40px 0 32px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: stretch;
+}
+.hero-main {
+  background: linear-gradient(135deg, #1a0e06 0%, var(--dark) 50%, #0d1520 100%);
+  border: 1px solid var(--border2); border-radius: var(--r-xl);
+  padding: 48px 40px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 320px;
+}
+.hero-main::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,26,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; color: var(--orange);
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 24px; height: 2px; background: var(--orange);
+}
+.hero-main h1 {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 900; color: var(--white); line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.hero-main h1 em { color: var(--orange); font-style: italic; }
+.hero-sub { font-size: 15px; color: var(--muted); max-width: 420px; line-height: 1.65; margin-bottom: 28px; }
+.hero-cta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.hero-welcome {
+  background: var(--orange-dim); border: 1px solid rgba(255,107,26,0.15);
+  border-radius: var(--r-sm); padding: 10px 14px; font-size: 12px; color: var(--orange);
+  font-family: var(--font-mono); letter-spacing: 0.04em;
+  position: absolute; bottom: 32px; right: 32px;
+}
+.hero-welcome strong { display: block; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+
+.hero-side { display: flex; flex-direction: column; gap: 16px; }
+.hero-card {
+  flex: 1; border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 20px; position: relative; overflow: hidden; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.hero-card:hover { border-color: var(--orange); }
+.hero-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.hero-card p { font-size: 12px; color: var(--muted); }
+.hero-card .card-icon {
+  font-size: 32px; margin-bottom: 10px; display: block;
+}
+.hero-card-a { background: linear-gradient(135deg, #1a2208, #1e2a10); }
+.hero-card-b { background: linear-gradient(135deg, #150d20, #1a1030); }
+.hero-card .arrow {
+  position: absolute; top: 16px; right: 16px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--muted);
+}
+
+/* ── PROMO TICKER ── */
+.ticker-wrap {
+  background: var(--orange); padding: 9px 0; overflow: hidden; position: relative;
+}
+.ticker {
+  display: flex; gap: 0; animation: ticker-scroll 22s linear infinite;
+  white-space: nowrap;
+}
+.ticker-wrap:hover .ticker { animation-play-state: paused; }
+@keyframes ticker-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 32px; font-size: 12px; font-weight: 700;
+  color: white; letter-spacing: 0.03em;
+}
+.ticker-sep { color: rgba(255,255,255,0.5); }
+
+/* ── SECTION HEADER ── */
+.section-hd {
+  display: flex; align-items: baseline; gap: 16px;
+  padding: 36px 0 18px;
+}
+.section-hd h2 {
+  font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700; color: var(--white); letter-spacing: -0.02em; white-space: nowrap;
+}
+.section-rule { flex: 1; height: 1px; background: var(--border); min-width: 20px; }
+.section-meta { font-size: 11px; font-family: var(--font-mono); color: var(--subtle); white-space: nowrap; }
+.section-link {
+  font-size: 12px; font-weight: 600; color: var(--orange);
+  display: flex; align-items: center; gap: 4px; cursor: pointer;
+  white-space: nowrap;
+}
+.section-link:hover { text-decoration: underline; }
+
+/* ── BANNER CAROUSEL ── */
+.carousel {
+  border-radius: var(--r-lg); overflow: hidden; position: relative;
+  border: 1px solid var(--border); margin-bottom: 8px;
+}
+.slides { display: flex; transition: transform 0.45s ease; }
+.slide {
+  min-width: 100%; height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 700;
+  color: white; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+.slide-1 { background: linear-gradient(135deg, #7c1a00, #c84a00, #ff6b1a); }
+.slide-2 { background: linear-gradient(135deg, #001460, #0040c8, #3b82f6); }
+.slide-3 { background: linear-gradient(135deg, #004020, #008040, #22c55e); }
+.slide-4 { background: linear-gradient(135deg, #400020, #800040, #ec4899); }
+.carousel-dots {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+}
+.cdot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s;
+}
+.cdot.on { background: white; width: 20px; border-radius: var(--r-pill); }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); border: none; color: white; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+  backdrop-filter: blur(6px); transition: background 0.2s;
+}
+.carousel-btn:hover { background: rgba(0,0,0,0.75); }
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+
+/* ── PILLARS ── */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 4px; }
+.pillar {
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px 18px;
+  transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
+}
+.pillar:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,107,26,0.08); }
+.pillar::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: transparent; transition: background 0.2s;
+}
+.pillar:hover::before { background: var(--orange); }
+.pillar-icon {
+  font-size: 24px; width: 48px; height: 48px; border-radius: var(--r-sm);
+  background: var(--orange-dim); border: 1px solid rgba(255,107,26,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.pillar h3 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 10px; line-height: 1.2;
+}
+.pillar-items { display: flex; flex-direction: column; gap: 7px; }
+.pillar-item {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--muted);
+}
+.pillar-item::before { content: '→'; color: var(--subtle); margin-right: 6px; font-size: 10px; }
+
+/* ── WEEKLY THRILLS ── */
+.thrills-bar {
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: var(--r-pill); padding: 14px 24px;
+  display: flex; align-items: center; gap: 24px; margin: 24px 0;
+  flex-wrap: nowrap; overflow-x: auto;
+}
+.thrills-label {
+  font-family: var(--font-mono); font-size: 10px; color: var(--orange);
+  text-transform: uppercase; letter-spacing: 0.1em; flex-shrink: 0;
+}
+.thrills-days { display: flex; gap: 6px; }
+.tday {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer;
+  transition: all 0.2s;
+}
+.tday .d-name { font-size: 10px; font-family: var(--font-mono); color: var(--subtle); }
+.tday .d-event { font-size: 11px; font-weight: 600; color: var(--muted); }
+.tday.hot { background: var(--orange); }
+.tday.hot .d-name { color: rgba(255,255,255,0.7); }
+.tday.hot .d-event { color: white; }
+.tday.warm { background: var(--orange-dim); border: 1px solid rgba(255,107,26,0.15); }
+.tday.warm .d-event { color: var(--orange); }
+
+/* ── PRODUCT GRID ── */
+.product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.product-grid.wide { grid-template-columns: repeat(6, 1fr); }
+
+/* ── PRODUCT CARD ── */
+.pcard {
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: var(--r-md); overflow: hidden;
+  transition: all 0.18s; cursor: pointer; display: flex; flex-direction: column;
+  position: relative;
+}
+.pcard:hover { border-color: var(--orange); box-shadow: 0 8px 32px rgba(0,0,0,0.4); transform: translateY(-2px); }
+.pcard-img {
+  background: var(--dark2); height: 130px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; position: relative;
+  transition: background 0.2s;
+}
+.pcard:hover .pcard-img { background: #1e1e1e; }
+.pcard-corner {
+  position: absolute; top: 8px; left: 8px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.pcard-save {
+  position: absolute; top: 8px; right: 8px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--subtle); cursor: pointer;
+  transition: all 0.2s; backdrop-filter: blur(4px);
+}
+.pcard-save:hover { color: var(--red); border-color: rgba(239,68,68,0.3); }
+.pcard-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.pcard-name { font-size: 12px; color: var(--text); line-height: 1.4; font-weight: 500; }
+.pcard-price { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+.pcard-now { font-size: 17px; font-weight: 700; color: var(--white); font-family: var(--font-mono); }
+.pcard-was { font-size: 11px; color: var(--subtle); text-decoration: line-through; font-family: var(--font-mono); }
+.pcard-discount { font-size: 10px; font-weight: 700; font-family: var(--font-mono); color: var(--orange); }
+.pcard-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+.pcard-rating { font-size: 11px; color: var(--gold); display: flex; align-items: center; gap: 4px; }
+.pcard-rating span { color: var(--subtle); }
+.pcard-stock { font-size: 10px; color: var(--green); font-weight: 600; font-family: var(--font-mono); }
+.pcard-ship { font-size: 10px; color: var(--muted); }
+.pcard-foot {
+  padding: 8px 12px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.buy-btn {
+  background: var(--orange); color: white; border: none;
+  padding: 5px 14px; border-radius: var(--r-pill); font-size: 11px;
+  font-weight: 700; cursor: pointer; font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.buy-btn:hover { background: var(--orange2); }
+.chat-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; color: var(--muted);
+  transition: all 0.15s;
+}
+.chat-btn:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+
+/* ── ANNOUNCEMENTS ── */
+.announcements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 4px; }
+.ann-card {
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px; display: flex; gap: 16px;
+  align-items: flex-start; transition: border-color 0.2s; cursor: pointer;
+}
+.ann-card:hover { border-color: var(--orange); }
+.ann-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm); flex-shrink: 0;
+  background: var(--orange-dim); border: 1px solid rgba(255,107,26,0.15);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.ann-icon.green { background: var(--green-dim); border-color: rgba(34,197,94,0.15); }
+.ann-icon.blue { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.15); }
+.ann-text h4 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.ann-text p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* ── PROMISE STRIP ── */
+.promise-strip {
+  background: linear-gradient(135deg, #1a0e06 0%, #0f1a2e 100%);
+  border: 1px solid var(--border2); border-radius: var(--r-xl);
+  padding: 28px 36px; margin: 40px 0;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  position: relative; overflow: hidden;
+}
+.promise-strip::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,26,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.promise-left h3 {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  color: var(--white); margin-bottom: 6px;
+}
+.promise-left p { font-size: 13px; color: var(--muted); }
+.promise-items { display: flex; gap: 24px; flex-wrap: wrap; }
+.p-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--muted); font-weight: 500;
+}
+.p-item .pi { font-size: 18px; }
+.promise-badge {
+  background: var(--orange); color: white; padding: 12px 24px;
+  border-radius: var(--r-pill); font-weight: 700; font-size: 14px;
+  box-shadow: 0 0 24px var(--orange-glow); white-space: nowrap;
+}
+
+/* ── FLOATING TOOLBAR ── */
+.floating-tb {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+  background: var(--charcoal); border: 1px solid var(--border);
+  border-radius: 20px; padding: 8px 0; display: flex; flex-direction: column;
+  align-items: center; gap: 2px; z-index: 100; box-shadow: var(--shadow);
+}
+.ftb-btn {
+  width: 44px; height: 40px; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; color: var(--subtle); cursor: pointer; transition: color 0.15s;
+  border-radius: var(--r-sm); position: relative;
+}
+.ftb-btn:hover { color: var(--orange); }
+.ftb-btn .tip {
+  position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  background: var(--charcoal); border: 1px solid var(--border);
+  padding: 4px 8px; border-radius: var(--r-sm); font-size: 11px; color: var(--text);
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+}
+.ftb-btn:hover .tip { opacity: 1; }
+.ftb-sep { width: 28px; height: 1px; background: var(--border); margin: 4px 0; }
+
+/* ── DRAWER ── */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px); z-index: 300;
+  opacity: 0; visibility: hidden; transition: all 0.3s;
+}
+.overlay.on { opacity: 1; visibility: visible; }
+.drawer {
+  position: fixed; top: 0; right: -340px; width: 320px; height: 100%;
+  background: var(--charcoal); border-left: 1px solid var(--border2);
+  z-index: 301; transition: right 0.3s ease;
+  overflow-y: auto; padding: 24px 20px;
+  box-shadow: -8px 0 48px rgba(0,0,0,0.6);
+}
+.drawer.on { right: 0; }
+.drawer-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.drawer-hd h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.drawer-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.drawer-close:hover { border-color: var(--orange); color: var(--orange); }
+.drawer-user {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 16px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.drawer-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--orange-dim); border: 2px solid rgba(255,107,26,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.drawer-links { display: flex; flex-direction: column; gap: 2px; }
+.drawer-link {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: var(--r-sm); color: var(--muted); font-size: 13px;
+  cursor: pointer; transition: all 0.15s;
+}
+.drawer-link:hover { background: var(--orange-dim); color: var(--orange); }
+.drawer-link .dl-icon { width: 20px; font-size: 14px; text-align: center; }
+
+/* ── MODAL ── */
+.modal {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  z-index: 400; opacity: 0; visibility: hidden; transition: all 0.25s;
+}
+.modal.on { opacity: 1; visibility: visible; }
+.modal-bg { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); }
+.modal-box {
+  position: relative; background: var(--charcoal);
+  border: 1px solid var(--border2); border-radius: var(--r-xl);
+  padding: 32px; width: 90%; max-width: 440px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.7);
+}
+.modal-box h3 {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--white); margin-bottom: 20px;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  transition: all 0.15s;
+}
+.modal-close:hover { border-color: var(--orange); color: var(--orange); }
+.modal-row { margin-bottom: 14px; }
+.modal-row label { display: block; font-size: 11px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.modal-select {
+  width: 100%; padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); background: var(--dark2);
+  color: var(--text); font-size: 13px; font-family: var(--font-body);
+  outline: none; cursor: pointer; transition: border-color 0.2s;
+}
+.modal-select:focus { border-color: var(--orange); }
+.modal-select option { background: var(--dark2); }
+
+/* ── FOOTER ── */
+.footer { background: var(--charcoal); border-top: 1px solid var(--border); padding: 48px 0 24px; margin-top: 60px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 32px; margin-bottom: 40px; }
+.footer-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.footer-logo span { color: var(--orange); }
+.footer-desc { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; max-width: 220px; }
+.footer-apps { display: flex; gap: 8px; }
+.app-btn {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 6px 12px;
+  font-size: 11px; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: border-color 0.15s;
+}
+.app-btn:hover { border-color: var(--orange); color: var(--orange); }
+.footer-col h4 {
+  font-size: 10px; font-family: var(--font-mono); text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--orange); margin-bottom: 14px;
+}
+.footer-col li { margin-bottom: 9px; }
+.footer-col a { font-size: 12px; color: var(--muted); cursor: pointer; transition: color 0.15s; }
+.footer-col a:hover { color: var(--orange); }
+.newsletter-input-row {
+  display: flex; background: var(--dark2); border: 1.5px solid var(--border);
+  border-radius: var(--r-pill); overflow: hidden; transition: border-color 0.2s;
+}
+.newsletter-input-row:focus-within { border-color: var(--orange); }
+.newsletter-input-row input {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 9px 14px; font-size: 12px; color: var(--text); font-family: var(--font-body);
+}
+.newsletter-input-row input::placeholder { color: var(--subtle); }
+.sub-btn {
+  background: var(--orange); border: none; color: white;
+  padding: 0 16px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: var(--font-body); transition: background 0.15s;
+}
+.sub-btn:hover { background: var(--orange2); }
+.socials { display: flex; gap: 8px; margin-top: 14px; }
+.social-icon {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  background: var(--dark2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: var(--muted); cursor: pointer; transition: all 0.15s;
+}
+.social-icon:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-dim); }
+.footer-bottom {
+  padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 11px; font-family: var(--font-mono); color: var(--subtle); }
+.footer-links-row { display: flex; gap: 16px; }
+.footer-links-row a { font-size: 11px; color: var(--subtle); cursor: pointer; transition: color 0.15s; }
+.footer-links-row a:hover { color: var(--orange); }
+
+/* ── ANIMATIONS ── */
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fade-up 0.5s ease both; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.1s; }
+.d3 { animation-delay: 0.15s; }
+.d4 { animation-delay: 0.2s; }
+.d5 { animation-delay: 0.25s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .product-grid.wide { grid-template-columns: repeat(4, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-side { flex-direction: row; }
+}
+@media (max-width: 800px) {
+  .pillars { grid-template-columns: repeat(2, 1fr); }
+  .product-grid, .product-grid.wide { grid-template-columns: repeat(2, 1fr); }
+  .announcements { grid-template-columns: 1fr; }
+  .header-top { flex-wrap: wrap; }
+  .search-bar { order: 3; max-width: 100%; }
+  .mega-panel { display: none !important; }
+  .floating-tb { display: none; }
+}
+@media (max-width: 500px) {
+  .thrills-bar { border-radius: var(--r-lg); }
+  .hero-side { flex-direction: column; }
+  .promise-strip { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-mark">B</div>
+        <div class="logo-name">BeiDu<span>.com</span></div>
+      </div>
+      <div class="search-bar">
+        <select class="search-cat">
+          <option>All</option><option>Goods</option><option>Services</option><option>Staycation</option><option>Live</option>
+        </select>
+        <input type="text" placeholder="Search products, staycations, live deals…">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div class="header-actions">
+        <div class="region-btn" id="regionTrigger">🇰🇪 Kenya <span style="color:var(--subtle)">▾</span></div>
+        <div class="icon-btn" id="userIcon"><span>👤</span><div class="badge-dot"></div><span class="tip">Account</span></div>
+        <div class="icon-btn"><span>💬</span><div class="badge-dot"></div></div>
+        <div class="icon-btn"><span>🛒</span><span class="badge-num">3</span></div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <div class="nav-left">
+        <div class="nav-mega">
+          <div class="nav-item">☰ All Categories</div>
+          <div class="mega-panel">
+            <div class="mega-col">
+              <h5>🛍 Commerce</h5>
+              <ul>
+                <li>Electronics</li><li>Fashion</li><li>Shoes & Bags</li><li>Watches</li><li>Sports</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h5>🏠 Home & Living</h5>
+              <ul>
+                <li>Furniture</li><li>Appliances</li><li>Pet Supplies</li><li>Garden</li><li>Décor</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h5>🎁 Specials</h5>
+              <ul>
+                <li>Flash Sales</li><li>Free Gift Items</li><li>Donated Items</li><li>Treasure Picks</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h5>🌍 Services</h5>
+              <ul>
+                <li>Travel</li><li>Ticketing</li><li>Advertising</li><li>Seller Center</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">⚡ Flash Sales</div>
+        <div class="nav-item">🎁 Free Gifts</div>
+        <div class="nav-item">🌴 Staycations</div>
+        <div class="nav-item">♻️ Donate</div>
+        <div class="nav-item active">🔥 Thrills</div>
+        <div class="nav-item">🏪 Seller Hub</div>
+      </div>
+      <div class="nav-right">
+        <div class="live-badge"><div class="live-dot"></div> LIVE NOW</div>
+        <button class="btn btn-orange" onclick="alert('Start selling (demo)')">Sell on BeiDu →</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item">🔥 DISCOUNT THURSDAY — Up to 80% off <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚡ Flash Auction: iPhones from KShs 99 <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">💝 Donate items, double your impact <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎁 Free gift with every purchase <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🌴 New: BeiDu Staycations — list your property <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🛡️ 30-day guarantee on select items <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">✨ Only 2% final value fee — no listing fees <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🔥 DISCOUNT THURSDAY — Up to 80% off <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">⚡ Flash Auction: iPhones from KShs 99 <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">💝 Donate items, double your impact <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎁 Free gift with every purchase <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🌴 New: BeiDu Staycations — list your property <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🛡️ 30-day guarantee on select items <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">✨ Only 2% final value fee — no listing fees <span class="ticker-sep">·</span></span>
+  </div>
+</div>
+
+<main class="container" style="padding-bottom: 40px;">
+
+  <!-- HERO -->
+  <section class="hero fade-up">
+    <div class="hero-main">
+      <div>
+        <div class="hero-eyebrow">Social Commerce · Est. 2024</div>
+        <h1>The Smart Way<br>to <em>Recover.</em></h1>
+        <p class="hero-sub">Turn regrets into rewards. Buy, sell, donate, and earn — all in one marketplace built for your community.</p>
+        <div class="hero-cta">
+          <button class="btn btn-orange" style="font-size:15px; padding:11px 26px;">Start Selling →</button>
+          <button class="btn btn-outline">Browse Deals</button>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--subtle);">🔒 Only 2% fee</span>
+        </div>
+      </div>
+      <div class="hero-welcome">
+        <div style="font-size:10px; opacity:0.7; margin-bottom:2px;">WELCOME OFFER</div>
+        <strong>10% OFF</strong>
+        <div style="font-size:10px; margin-top:2px; opacity:0.7;">code: WELCOME10</div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-card hero-card-a fade-up d2">
+        <span class="card-icon">♻️</span>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <h3>Regret Relief</h3>
+            <p>Resell unwanted purchases. Receipt ok.</p>
+          </div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-b fade-up d3">
+        <span class="card-icon">💝</span>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <h3>Circle of Good</h3>
+            <p>Donate, earn karma, change lives.</p>
+          </div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAROUSEL -->
+  <div class="carousel fade-up d1">
+    <div class="slides" id="slides">
+      <div class="slide slide-1">🔥 Discount Thursday · Up to 80% off everything</div>
+      <div class="slide slide-2">⚡ Flash Auction · iPhones from KShs 99</div>
+      <div class="slide slide-3">💝 Donation Drive · Double your social impact</div>
+      <div class="slide slide-4">🎁 Free Gift · With every order over KShs 500</div>
+    </div>
+    <div class="carousel-dots" id="cdots"></div>
+    <button class="carousel-btn prev" id="cprev">‹</button>
+    <button class="carousel-btn next" id="cnext">›</button>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section-hd">
+    <h2>What you can do</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="pillars">
+    <div class="pillar fade-up d1">
+      <div class="pillar-icon">🏷️</div>
+      <h3>Sell Something</h3>
+      <div class="pillar-items">
+        <div class="pillar-item">Regret buys <span class="tag tag-orange" style="font-size:9px;">receipt ok</span></div>
+        <div class="pillar-item">Auctions</div>
+        <div class="pillar-item">Give away</div>
+        <div class="pillar-item">Bulk items</div>
+      </div>
+    </div>
+    <div class="pillar fade-up d2">
+      <div class="pillar-icon">🔍</div>
+      <h3>Buy Something</h3>
+      <div class="pillar-items">
+        <div class="pillar-item">Amazing deals</div>
+        <div class="pillar-item">Free & cheap</div>
+        <div class="pillar-item">Local sellers</div>
+        <div class="pillar-item">Treasure picks</div>
+      </div>
+    </div>
+    <div class="pillar fade-up d3">
+      <div class="pillar-icon">💰</div>
+      <h3>Earn Money</h3>
+      <div class="pillar-items">
+        <div class="pillar-item">Promoter program</div>
+        <div class="pillar-item">Refurbishing</div>
+        <div class="pillar-item">Pickup hosting</div>
+        <div class="pillar-item">Seller center</div>
+      </div>
+    </div>
+    <div class="pillar fade-up d4">
+      <div class="pillar-icon">🌱</div>
+      <h3>Do Good</h3>
+      <div class="pillar-items">
+        <div class="pillar-item">Donate items</div>
+        <div class="pillar-item">Volunteer</div>
+        <div class="pillar-item">Renewed Treasures</div>
+        <div class="pillar-item">Community deals</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY THRILLS -->
+  <div class="thrills-bar">
+    <div class="thrills-label">BeiDu Thrills</div>
+    <div class="thrills-days">
+      <div class="tday"><div class="d-name">MON</div><div class="d-event">Free Gift</div></div>
+      <div class="tday"><div class="d-name">TUE</div><div class="d-event">Treasure</div></div>
+      <div class="tday"><div class="d-name">WED</div><div class="d-event">Hustle</div></div>
+      <div class="tday hot"><div class="d-name">THU</div><div class="d-event">🔥 DISCOUNT</div></div>
+      <div class="tday hot"><div class="d-name">FRI</div><div class="d-event">⚡ FLASH</div></div>
+      <div class="tday warm"><div class="d-name">SAT</div><div class="d-event">Local</div></div>
+      <div class="tday warm"><div class="d-name">SUN</div><div class="d-event">New Sellers</div></div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS -->
+  <div class="section-hd">
+    <h2>📢 Announcements</h2>
+    <div class="section-rule"></div>
+    <div class="section-meta">Latest news</div>
+  </div>
+  <div class="announcements">
+    <div class="ann-card">
+      <div class="ann-icon">🎁</div>
+      <div class="ann-text">
+        <h4>Holiday Special</h4>
+        <p>Celebrate the season with extra discounts on selected items. Use code HAPPY10 at checkout.</p>
+      </div>
+    </div>
+    <div class="ann-card">
+      <div class="ann-icon green">👑</div>
+      <div class="ann-text">
+        <h4>International Women's Day</h4>
+        <p>Support women-owned shops this month. Special verified badges and featured placement.</p>
+      </div>
+    </div>
+    <div class="ann-card">
+      <div class="ann-icon blue">🌴</div>
+      <div class="ann-text">
+        <h4>New: BeiDu Staycations</h4>
+        <p>List your short-stay rentals, holiday homes, and unique spaces. Zero commission for early listings.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCOUNT PLAYGROUND -->
+  <div class="section-hd">
+    <h2>🔥 Discount Playground</h2>
+    <div class="section-rule"></div>
+    <div class="section-meta">Thursday warm-up</div>
+    <span class="tag tag-flash">LIVE DEALS</span>
+    <a class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <!-- Card 1 -->
+    <div class="pcard fade-up d1">
+      <div class="pcard-img">👗
+        <div class="pcard-corner"><span class="tag tag-orange">-62%</span></div>
+        <div class="pcard-save">♡</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="tag tag-green">🎁 free airtime</span><span class="tag tag-white">receipt ok</span></div>
+        <div class="pcard-name">Floral dress · regret buy</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 17.99</span><span class="pcard-was">45.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(203)</span></div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 200+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+        <div class="pcard-ship">⚡ Arrives in 2–3 days</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <!-- Card 2 -->
+    <div class="pcard fade-up d2">
+      <div class="pcard-img">🎧
+        <div class="pcard-corner"><span class="tag tag-orange">-55%</span><span class="tag tag-gold">⭐ Treasure</span></div>
+        <div class="pcard-save">♡</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Bluetooth speaker · minor scratch</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 40.00</span><span class="pcard-was">89.00</span></div>
+        <div class="pcard-rating">★★★★★ <span>(418)</span></div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 150+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+        <div class="pcard-ship">🔥 Hot right now</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <!-- Card 3 -->
+    <div class="pcard fade-up d3">
+      <div class="pcard-img">📱
+        <div class="pcard-corner"><span class="tag tag-orange">-72%</span><span class="tag tag-flash">⚡ FLASH</span></div>
+        <div class="pcard-save">♡</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">iPhone X · cracked back glass</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 89.99</span><span class="pcard-was">320.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(1.2k)</span></div>
+        <div class="pcard-stock">🔥 Only 3 left!</div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 5k+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+        <div class="pcard-ship">🚀 Priority shipping</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Bid now</button><button class="chat-btn">💬</button></div>
+    </div>
+    <!-- Card 4 -->
+    <div class="pcard fade-up d4">
+      <div class="pcard-img">👟
+        <div class="pcard-corner"><span class="tag tag-orange">-43%</span></div>
+        <div class="pcard-save">♡</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="tag tag-green">🎁 free socks</span></div>
+        <div class="pcard-name">Running shoes · wrong size</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 18.25</span><span class="pcard-was">32.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(89)</span></div>
+        <div class="pcard-stock">⏳ Limited stock</div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 500+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <!-- Card 5 -->
+    <div class="pcard fade-up d5">
+      <div class="pcard-img">🪔
+        <div class="pcard-corner"><span class="tag tag-orange">-81%</span></div>
+        <div class="pcard-save">♡</div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Mini lamp · box damage only</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 22.80</span><span class="pcard-was">120.00</span></div>
+        <div class="pcard-rating">★★★☆☆ <span>(56)</span></div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 2k+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+        <div class="pcard-ship">🕒 Next-day available</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+  </div>
+
+  <!-- REGRET RELIEF -->
+  <div class="section-hd">
+    <h2>😬 Regret Relief</h2>
+    <div class="section-rule"></div>
+    <div class="section-meta">Just listed</div>
+    <a class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="pcard fade-up d1">
+      <div class="pcard-img">⌚<div class="pcard-corner"><span class="tag tag-orange">-50%</span></div><div class="pcard-save">♡</div></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="tag tag-white">🧾 receipt</span></div>
+        <div class="pcard-name">Smartwatch · wrong colour received</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 30.00</span><span class="pcard-was">60.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(301)</span></div>
+        <div class="pcard-ship">⚡ Same-day dispatch</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <div class="pcard fade-up d2">
+      <div class="pcard-img">🤖<div class="pcard-corner"><span class="tag tag-orange">-68%</span></div><div class="pcard-save">♡</div></div>
+      <div class="pcard-body">
+        <div class="pcard-name">Robot vacuum · missing one part</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 48.00</span><span class="pcard-was">150.00</span></div>
+        <div class="pcard-rating">★★★★★ <span>(2.1k)</span></div>
+        <div class="pcard-stock">🛑 Only 5 left</div>
+        <div class="pcard-ship">⏳ Auction ends 2h</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Bid now</button><button class="chat-btn">💬</button></div>
+    </div>
+    <div class="pcard fade-up d3">
+      <div class="pcard-img">🍗<div class="pcard-corner"><span class="tag tag-orange">-35%</span><span class="tag tag-gold">⚡ Boost</span></div><div class="pcard-save">♡</div></div>
+      <div class="pcard-body">
+        <div class="pcard-name">Air fryer · unused, instant regret</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 16.25</span><span class="pcard-was">25.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(748)</span></div>
+        <div class="pcard-ship">💥 Selling fast</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <div class="pcard fade-up d4">
+      <div class="pcard-img">📷<div class="pcard-corner"><span class="tag tag-orange">-70%</span></div><div class="pcard-save">♡</div></div>
+      <div class="pcard-body">
+        <div class="pcard-name">Digital camera · lightly scratched</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 63.00</span><span class="pcard-was">210.00</span></div>
+        <div class="pcard-rating">★★★★☆ <span>(620)</span></div>
+        <div class="pcard-tags"><span class="tag tag-white">🔥 8k+ Sold</span><span class="tag tag-green">🛡️ Verified</span></div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div>
+    </div>
+    <div class="pcard fade-up d5">
+      <div class="pcard-img">🎁<div class="pcard-corner"><span class="tag tag-orange">-90%</span></div><div class="pcard-save">♡</div></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="tag tag-green">+ gift inside</span></div>
+        <div class="pcard-name">Mystery gift box · limited run</div>
+        <div class="pcard-price"><span class="pcard-now">KShs 4.00</span><span class="pcard-was">40.00</span></div>
+        <div class="pcard-rating">★★★★★ <span>(12k)</span></div>
+        <div class="pcard-stock">🔥 Flash deal ending soon</div>
+      </div>
+      <div class="pcard-foot"><button class="buy-btn">Grab it</button><button class="chat-btn">💬</button></div>
+    </div>
+  </div>
+
+  <!-- CIRCLE OF GOOD -->
+  <div class="section-hd">
+    <h2>💝 Circle of Good</h2>
+    <div class="section-rule"></div>
+    <div class="section-meta">Donate &amp; Renewed</div>
+    <a class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="pcard"><div class="pcard-img">👶<div class="pcard-corner"><span class="tag tag-green">💝 Donation</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Baby clothes bundle · outgrown</div><div class="pcard-price"><span class="pcard-now" style="color:var(--green);">FREE</span></div><div class="pcard-tags"><span class="tag tag-white">❤️ 600+ Given</span></div><div class="pcard-ship">🕒 Next-day delivery</div></div><div class="pcard-foot"><button class="buy-btn" style="background:var(--green);">Claim</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">📚<div class="pcard-corner"><span class="tag tag-blue">Refurb</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Renewed books set · community sale</div><div class="pcard-price"><span class="pcard-now">KShs 8.50</span></div><div class="pcard-tags"><span class="tag tag-white">👀 124 viewing</span></div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">🚲<div class="pcard-corner"><span class="tag tag-blue">Refurb</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Kids bike · fully refurbished</div><div class="pcard-price"><span class="pcard-now">KShs 15.00</span></div><div class="pcard-tags"><span class="tag tag-green">🎁 free bell</span></div><div class="pcard-ship">⚡ Same-day dispatch</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">🐱<div class="pcard-corner"><span class="tag tag-green">💝 Donation</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Pet carrier · give away</div><div class="pcard-price"><span class="pcard-now" style="color:var(--green);">FREE</span></div><div class="pcard-tags"><span class="tag tag-white">Local pickup</span></div></div><div class="pcard-foot"><button class="buy-btn" style="background:var(--green);">Claim</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">💻<div class="pcard-corner"><span class="tag tag-orange">-75%</span><span class="tag tag-blue">Refurb</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Refurbished laptop · 30-day promise</div><div class="pcard-price"><span class="pcard-now">KShs 99.00</span><span class="pcard-was">400.00</span></div><div class="pcard-rating">★★★★☆ <span>(890)</span></div><div class="pcard-ship">🚀 Priority shipping</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+  </div>
+
+  <!-- TRENDING NOW -->
+  <div class="section-hd">
+    <h2>📈 Trending Now</h2>
+    <div class="section-rule"></div>
+    <span class="tag tag-flash">HOT</span>
+    <a class="section-link">View all →</a>
+  </div>
+  <div class="product-grid">
+    <div class="pcard"><div class="pcard-img">🎧<div class="pcard-corner"><span class="tag tag-flash">⚡ FLASH</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-tags"><span class="tag tag-red">⏳ Ending soon</span></div><div class="pcard-name">Sony WH-1000XM4</div><div class="pcard-price"><span class="pcard-now">KShs 199.99</span><span class="pcard-was">350.00</span></div><div class="pcard-rating">★★★★☆ <span>(128)</span></div><div class="pcard-stock">🔥 Only 3 left!</div><div class="pcard-ship">🚚 Free shipping</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">📱<div class="pcard-corner"><span class="tag tag-green">🎁 Gift</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">iPhone 13 · 128GB</div><div class="pcard-price"><span class="pcard-now">KShs 589.00</span><span class="pcard-was">699.00</span></div><div class="pcard-rating">★★★★★ <span>(2.3k)</span></div><div class="pcard-stock">✅ In stock</div><div class="pcard-tags"><span class="tag tag-white">🔥 12k+ Sold</span></div></div><div class="pcard-foot"><button class="buy-btn">Buy now</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">👕<div class="pcard-corner"><span class="tag tag-green">💝 Donated</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Nike hoodie · gently used</div><div class="pcard-price"><span class="pcard-now">KShs 24.99</span><span class="pcard-was">89.00</span></div><div class="pcard-rating">★★★☆☆ <span>(45)</span></div><div class="pcard-ship">🚚 KShs 3.99 shipping</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">⌚<div class="pcard-corner"><span class="tag tag-flash">🔥 DISCOUNT</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-tags"><span class="tag tag-white">🎟️ Coupon</span></div><div class="pcard-name">Fossil Gen 6 Smartwatch</div><div class="pcard-price"><span class="pcard-now">KShs 179.50</span><span class="pcard-was">299.00</span></div><div class="pcard-rating">★★★★☆ <span>(330)</span></div><div class="pcard-ship">⚡ Free shipping</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">🛋️<div class="pcard-corner"><span class="tag tag-white">🏆 Best Seller</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Ergonomic office chair</div><div class="pcard-price"><span class="pcard-now">KShs 129.99</span><span class="pcard-was">220.00</span></div><div class="pcard-rating">★★★★★ <span>(4.1k)</span></div><div class="pcard-stock">✅ In stock</div><div class="pcard-ship">🚚 Free shipping</div></div><div class="pcard-foot"><button class="buy-btn">Buy now</button><button class="chat-btn">💬</button></div></div>
+  </div>
+
+  <!-- YOU MAY LIKE -->
+  <div class="section-hd">
+    <h2>❤️ You May Like</h2>
+    <div class="section-rule"></div>
+    <a class="section-link">Personalize →</a>
+  </div>
+  <div class="product-grid">
+    <div class="pcard"><div class="pcard-img">📷<div class="pcard-corner"><span class="tag tag-flash">⚡ FLASH</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-tags"><span class="tag tag-green">🎁 Free Gift</span></div><div class="pcard-name">Canon EOS M50</div><div class="pcard-price"><span class="pcard-now">KShs 499.00</span><span class="pcard-was">650.00</span></div><div class="pcard-rating">★★★★☆ <span>(670)</span></div><div class="pcard-stock">8 left</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">🎮<div class="pcard-corner"><span class="tag tag-flash">🔥 DISCOUNT</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">PS5 Controller</div><div class="pcard-price"><span class="pcard-now">KShs 49.99</span><span class="pcard-was">70.00</span></div><div class="pcard-rating">★★★★☆ <span>(1.2k)</span></div><div class="pcard-ship">🚚 KShs 4.99</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">💻<div class="pcard-corner"><span class="tag tag-white">🏆 Best Seller</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">MacBook Air M1</div><div class="pcard-price"><span class="pcard-now">KShs 849.00</span><span class="pcard-was">999.00</span></div><div class="pcard-rating">★★★★★ <span>(3.8k)</span></div><div class="pcard-stock">✅ In stock</div></div><div class="pcard-foot"><button class="buy-btn">Buy now</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">👟<div class="pcard-corner"><span class="tag tag-white">🎟️ Coupon</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">Adidas Ultraboost</div><div class="pcard-price"><span class="pcard-now">KShs 119.99</span><span class="pcard-was">180.00</span></div><div class="pcard-rating">★★★☆☆ <span>(289)</span></div><div class="pcard-stock">Only 4 left</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+    <div class="pcard"><div class="pcard-img">🥤<div class="pcard-corner"><span class="tag tag-green">🎁 Free Gift</span></div><div class="pcard-save">♡</div></div><div class="pcard-body"><div class="pcard-name">NutriBullet Pro</div><div class="pcard-price"><span class="pcard-now">KShs 79.99</span><span class="pcard-was">120.00</span></div><div class="pcard-rating">★★★★☆ <span>(432)</span></div><div class="pcard-stock">✅ In stock</div></div><div class="pcard-foot"><button class="buy-btn">Add to cart</button><button class="chat-btn">💬</button></div></div>
+  </div>
+
+  <!-- PROMISE STRIP -->
+  <div class="promise-strip">
+    <div class="promise-left">
+      <h3>✅ The BeiDu Promise</h3>
+      <p>List for free, sell with confidence. 30-day buyback on select items.</p>
+    </div>
+    <div class="promise-items">
+      <div class="p-item"><span class="pi">💸</span> Only 2% final value fee</div>
+      <div class="p-item"><span class="pi">🚫</span> No listing fees</div>
+      <div class="p-item"><span class="pi">🛡️</span> Buyer protection</div>
+      <div class="p-item"><span class="pi">⚡</span> Same-day payouts</div>
+    </div>
+    <div class="promise-badge">🔒 30-day guarantee</div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">BeiDu<span>.com</span></div>
+        <p class="footer-desc">The smart way to recover — social e-commerce with a heart. Turn regret into reward.</p>
+        <div class="footer-apps">
+          <div class="app-btn">🍎 App Store</div>
+          <div class="app-btn">🤖 Google Play</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sellers</h4>
+        <ul>
+          <li><a>Start selling</a></li>
+          <li><a>Seller fees (2%)</a></li>
+          <li><a>Promoter program</a></li>
+          <li><a>BeiDu Promise</a></li>
+          <li><a>Seller hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Buyers</h4>
+        <ul>
+          <li><a>Discount Thursday</a></li>
+          <li><a>Flash auctions</a></li>
+          <li><a>Treasure hunt</a></li>
+          <li><a>Gift with purchase</a></li>
+          <li><a>Buyer protection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a>Donate items</a></li>
+          <li><a>Pickup points</a></li>
+          <li><a>Volunteer</a></li>
+          <li><a>Success stories</a></li>
+          <li><a>BeiDu Staycations</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col" style="margin-bottom:0;">
+          <h4>Get Deals</h4>
+        </div>
+        <div class="newsletter-input-row" style="margin-bottom:10px;">
+          <input type="email" placeholder="your@email.com">
+          <button class="sub-btn">Subscribe</button>
+        </div>
+        <div style="font-size:11px; color:var(--subtle); margin-bottom:14px;">No spam. Deals only. Unsubscribe anytime.</div>
+        <div class="socials">
+          <div class="social-icon">📸</div>
+          <div class="social-icon">📘</div>
+          <div class="social-icon">🐦</div>
+          <div class="social-icon">▶️</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 BeiDu.com · All rights reserved · Social commerce with purpose</div>
+      <div class="footer-links-row">
+        <a>Privacy</a><a>Terms</a><a>Sitemap</a><a>Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING TOOLBAR -->
+<div class="floating-tb">
+  <div class="ftb-btn">🛒<span class="tip">Cart (3)</span></div>
+  <div class="ftb-btn">💬<span class="tip">Messages</span></div>
+  <div class="ftb-btn">🎟️<span class="tip">Coupons</span></div>
+  <div class="ftb-sep"></div>
+  <div class="ftb-btn" id="backTop" title="Back to top">↑<span class="tip">Top</span></div>
+</div>
+
+<!-- DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-hd">
+    <h3>My Account</h3>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-user">
+    <div class="drawer-avatar">👤</div>
+    <div>
+      <div style="font-weight:700; font-size:14px; color:var(--white);">Sign in to BeiDu</div>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <button class="btn btn-orange" style="padding:5px 14px; font-size:12px;">Sign in</button>
+        <button class="btn btn-outline" style="padding:5px 14px; font-size:12px;">Register</button>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-links">
+    <div class="drawer-link"><span class="dl-icon">📦</span> My Orders</div>
+    <div class="drawer-link"><span class="dl-icon">🪙</span> My Coins</div>
+    <div class="drawer-link"><span class="dl-icon">💬</span> Message Center</div>
+    <div class="drawer-link"><span class="dl-icon">💳</span> Payment Methods</div>
+    <div class="drawer-link"><span class="dl-icon">❤️</span> Wish List</div>
+    <div class="drawer-link"><span class="dl-icon">🎟️</span> My Coupons</div>
+    <div class="drawer-link"><span class="dl-icon">⚙️</span> Settings</div>
+    <div class="drawer-link"><span class="dl-icon">💼</span> BeiDu Business</div>
+    <div class="drawer-link"><span class="dl-icon">🌴</span> My Staycations</div>
+  </div>
+</div>
+
+<!-- REGION MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-box">
+    <h3>🌍 Localization</h3>
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-row">
+      <label>Ship to</label>
+      <select class="modal-select">
+        <option>🇰🇪 Kenya</option><option>🇺🇬 Uganda</option><option>🇹🇿 Tanzania</option>
+        <option>🇧🇮 Burundi</option><option>🇨🇩 DRC</option><option>🇿🇦 South Africa</option>
+        <option>🇳🇬 Nigeria</option><option>🇬🇭 Ghana</option><option>🇺🇸 USA</option>
+        <option>🇬🇧 Great Britain</option>
+      </select>
+    </div>
+    <div class="modal-row">
+      <label>Language</label>
+      <select class="modal-select"><option>English</option><option>Français</option><option>Swahili</option></select>
+    </div>
+    <div class="modal-row">
+      <label>Currency</label>
+      <select class="modal-select"><option>KES — Kenyan Shilling</option><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — British Pound</option></select>
+    </div>
+    <button class="btn btn-orange" style="width:100%; justify-content:center; font-size:15px; padding:12px;" onclick="document.getElementById('modal').classList.remove('on')">Save Preferences</button>
+  </div>
+</div>
+
+<script>
+// ── CAROUSEL ──
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('cdots');
+  let current = 0, timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'cdot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsContainer.appendChild(d);
+  });
+
+  const dots = () => document.querySelectorAll('.cdot');
+
+  function go(n) {
+    if (n < 0) n = slides.length - 1;
+    if (n >= slides.length) n = 0;
+    current = n;
+    document.getElementById('slides').style.transform = `translateX(-${current * 100}%)`;
+    dots().forEach((d, i) => d.classList.toggle('on', i === current));
+    reset();
+  }
+
+  function reset() {
+    clearTimeout(timer);
+    timer = setTimeout(() => go(current + 1), 4000);
+  }
+
+  document.getElementById('cprev').addEventListener('click', () => go(current - 1));
+  document.getElementById('cnext').addEventListener('click', () => go(current + 1));
+
+  const carousel = document.querySelector('.carousel');
+  carousel.addEventListener('mouseenter', () => clearTimeout(timer));
+  carousel.addEventListener('mouseleave', reset);
+  go(0);
+})();
+
+// ── DRAWER ──
+const overlay = document.getElementById('overlay');
+const drawer = document.getElementById('drawer');
+const userIcon = document.getElementById('userIcon');
+const drawerClose = document.getElementById('drawerClose');
+userIcon.addEventListener('click', () => { drawer.classList.add('on'); overlay.classList.add('on'); });
+drawerClose.addEventListener('click', () => { drawer.classList.remove('on'); overlay.classList.remove('on'); });
+overlay.addEventListener('click', () => {
+  drawer.classList.remove('on');
+  document.getElementById('modal').classList.remove('on');
+  overlay.classList.remove('on');
+});
+
+// ── MODAL ──
+const modal = document.getElementById('modal');
+document.getElementById('regionTrigger').addEventListener('click', () => { modal.classList.add('on'); overlay.classList.add('on'); });
+document.getElementById('modalClose').addEventListener('click', () => { modal.classList.remove('on'); overlay.classList.remove('on'); });
+document.getElementById('modalBg').addEventListener('click', () => { modal.classList.remove('on'); overlay.classList.remove('on'); });
+
+// ── BACK TO TOP ──
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── CHAT BUTTONS ──
+document.querySelectorAll('.chat-btn').forEach(b => b.addEventListener('click', (e) => {
+  e.stopPropagation();
+  alert('Chat with seller (demo)');
+}));
+
+// ── WISHLIST BUTTONS ──
+document.querySelectorAll('.pcard-save').forEach(b => b.addEventListener('click', (e) => {
+  e.stopPropagation();
+  b.textContent = b.textContent === '♡' ? '♥' : '♡';
+  b.style.color = b.textContent === '♥' ? '#ef4444' : '';
+}));
+</script>
+</body>
+</html>
